@@ -84,6 +84,22 @@ describe('My bookings', () => {
     expect(within(rows[1]).queryByText(/Refund/)).not.toBeInTheDocument();
   });
 
+  test('a failed refund still confirms the cancellation but shows no refund reference', async () => {
+    fakeApi({
+      'GET /bookings': () => [200, [CONFIRMED]],
+      'POST /bookings/1/cancel': () => [200, {
+        id: 1, pnr: 'AAAA1111', status: 'cancelled', refundStatus: 'failed', refundReference: 'RFND-AAAA1111',
+      }],
+    });
+    render(<MyBookings />);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Cancel booking AAAA1111' }));
+
+    const notice = await screen.findByRole('status');
+    expect(notice).toHaveTextContent('Booking AAAA1111 cancelled. The refund could not be completed');
+    expect(notice).not.toHaveTextContent('RFND-');
+  });
+
   test('a rejected cancellation shows the server message and keeps the booking', async () => {
     fakeApi({
       'GET /bookings': () => [200, [CONFIRMED]],

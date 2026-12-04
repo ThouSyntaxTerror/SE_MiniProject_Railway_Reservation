@@ -7,6 +7,14 @@ in the form *As a ⟨role⟩, I want ⟨goal⟩, so that ⟨benefit⟩*, with ac
 (`SP n` label, Sprint milestone). Prepared by Muhammad Affan Dumba (PES1UG24CS280) from the SRS
 v1.1 and the issues; the requirement each story implements is named so the two stay traceable.
 
+**Documented retrospectively on 4 December 2026.** The 19 backlog items were created on 11 October
+2026 as requirement statements ("The system shall …") and closed on 19 November 2026; they were not
+written as user stories at the time. After the TA's feedback that the project had no user stories,
+each item was rewritten here as a user story with acceptance criteria. The criteria describe the
+system as it is on 4 December 2026 and were checked against the code and tests. Where a criterion
+depends on behaviour added after 19 November it is marked *(since PR #n)*, so this document does not
+claim that behaviour existed when the issue was closed.
+
 ## Roles
 
 | Role | Who | Source |
@@ -121,9 +129,9 @@ Verified by `security.test.js`, `cancellation.test.js`, `admin.test.js`, `App.te
 
 | # | Given | When | Then |
 |---|---|---|---|
-| 1 | five wrong passwords for my account within any 15 minutes | another sign-in is attempted, even with the right password | it is refused with "Too many failed sign-in attempts. Try again in 15 minutes." |
+| 1 | five wrong passwords for my account within any 15 minutes | another sign-in is attempted, even with the right password | it is refused with "Too many failed sign-in attempts. Try again in 15 minutes." *(the 15-minute sliding window since PR #39; before that, five consecutive failures locked the account)* |
 | 2 | my account was locked | 15 minutes pass | I can sign in with the right password |
-| 3 | my wrong attempts are spread over more than 15 minutes | I keep trying | the account does not lock |
+| 3 | my wrong attempts are spread over more than 15 minutes | I keep trying | the account does not lock *(since PR #39)* |
 | 4 | any of these attempts | the audit trail is inspected | the attempts and the lock are recorded without the password |
 
 Verified by `auth.test.js` (lockout), `lockoutWindow.test.js`, `App.test.jsx`, live checks TC-02b–e.
@@ -138,7 +146,7 @@ Verified by `auth.test.js` (lockout), `lockoutWindow.test.js`, `App.test.jsx`, l
 | 1 | trips exist between two cities | I search with that origin, destination and date | I see only trips on that route, earliest departure first |
 | 2 | I search | I leave origin, destination or date empty | I am told all three are needed |
 | 3 | a trip has been disabled | I search its route | it does not appear |
-| 4 | I am looking at results | I pick another day on the date strip, or sort and filter | the list updates and shows the time zone of the times |
+| 4 | I am looking at results | I pick another day on the date strip, or sort and filter | the list updates and shows the time zone of the times *(time zone since PR #44)* |
 
 Note: results include trips departing *on or after* the chosen date (deviation D-09). Verified by
 `search.test.js`, frontend `Search.test.jsx`.
@@ -172,7 +180,7 @@ Verified by `npm run test:load` (recorded in `TEST_EXECUTION_REPORT.md`).
 | 1 | an enabled train with free seats that has not departed | I press Book and the payment succeeds | exactly one seat is allocated and I see "Booked. PNR …, seat …" |
 | 2 | the payment fails | I press Book | no booking is created and the seat stays free |
 | 3 | my request is retried with the same idempotency key | it arrives again | I get the same booking, not a second one |
-| 4 | a train is disabled or has already departed | I try to book it | the booking is refused and nothing is charged |
+| 4 | a train is disabled or has already departed | I try to book it | the booking is refused and nothing is charged *(since PR #44)* |
 
 Verified by `booking.test.js`, `bookingFailurePaths.test.js`, `bookingEligibility.test.js`, `idValidation.test.js`, `Search.test.jsx`, live checks TC-04 and TC-05.
 
@@ -192,10 +200,11 @@ Verified by `booking.test.js`, `MyBookings.test.jsx`, live check TC-04c.
 
 | # | Given | When | Then |
 |---|---|---|---|
-| 1 | a confirmed booking of mine for a train that has not departed | I press Cancel | it becomes Cancelled, its seat is released once, and I see "Refund reference: RFND-⟨PNR⟩" |
-| 2 | I reload My bookings later | — | the refund reference is still shown under the cancelled booking |
-| 3 | the booking is already cancelled, or the train has departed | I try to cancel | it is refused and no second seat is released |
-| 4 | two cancel requests arrive at the same time | both are processed | exactly one succeeds and exactly one refund is recorded |
+| 1 | a confirmed booking of mine for a train that has not departed, and the refund succeeds | I press Cancel | it becomes Cancelled, its seat is released once, and I see "Refund reference: RFND-⟨PNR⟩" |
+| 2 | the refund fails | I press Cancel | the booking is still cancelled and its seat released; I am told the refund could not be completed and no refund reference is shown or kept; the failed attempt is recorded *(message since PR #45)* |
+| 3 | my refund succeeded and I reload My bookings later | — | the refund reference is still shown under the cancelled booking *(since PR #40)* |
+| 4 | the booking is already cancelled, or the train has departed | I try to cancel | it is refused and no second seat is released |
+| 5 | two cancel requests arrive at the same time | both are processed | exactly one succeeds and exactly one refund attempt is recorded |
 
 Verified by `cancellation.test.js`, `cancellationRecord.test.js`, `MyBookings.test.jsx`, live checks TC-06a–f and the UI flow.
 
@@ -232,12 +241,20 @@ Verified by `admin.test.js` (20-way race), `bookingFailurePaths.test.js`, live c
 Verified by `admin.test.js`, `errorPaths.test.js`, `idValidation.test.js`, `Admin.test.jsx`, admin keyboard matrix.
 
 **US-07 Audit trail** · #7 · FR-09 · 5 points · Sprint 1
-> As an **administrator**, I want **every sign-in, booking, cancellation and trip change to be recorded**, so that **I can investigate disputes and misuse**.
+> As an **administrator**, I want **sign-ins, bookings, cancellations and trip changes to be recorded**, so that **I can investigate disputes and misuse**.
 
 | # | Given | When | Then |
 |---|---|---|---|
-| 1 | any of these actions happens, successful or not | I open Recent audit events | I see the time, who did it, the action and the outcome |
-| 2 | a sign-in fails | the audit trail is inspected | the failure is recorded without the password |
+| 1 | a sign-in succeeds, fails or is refused because the account is locked | I open Recent audit events | I see the time, who did it, the action and the outcome |
+| 2 | a booking is confirmed, or refused because no seat is left, the payment failed or the trip cannot be booked | I open Recent audit events | the booking attempt and its outcome are listed |
+| 3 | a cancellation succeeds, or is refused (not my booking, already cancelled, too late) | I open Recent audit events | the attempt and its outcome are listed |
+| 4 | I create, edit or disable a trip successfully | I open Recent audit events | the change is listed |
+| 5 | a sign-in fails | the audit trail is inspected | the failure is recorded without the password |
+
+Not recorded: requests rejected before they reach these actions (a malformed id or missing field,
+an unauthenticated or forbidden request), admin changes that are refused, and failed registrations.
+FR-09 asks for sign-ins, booking confirmations, cancellations and administrator trip changes, which
+the criteria above cover.
 
 Verified by `auth.test.js`, `cancellation.test.js`, `admin.test.js`, `Admin.test.jsx`, live check TC-02d.
 
@@ -258,8 +275,8 @@ Verified by `scripts/recoveryCheck.sh` (recorded in `TEST_EXECUTION_REPORT.md`).
 | # | Given | When | Then |
 |---|---|---|---|
 | 1 | I use only Tab, Enter and typing | I register, search, book and cancel | I can finish every step, and the focused control is always visible |
-| 2 | I am an administrator using the keyboard | I create, edit and disable a trip | I can finish every step |
-| 3 | a screen reader reads the page | it reaches any input or button | the control has a name that says what it does, including which trip or booking it acts on |
+| 2 | I am an administrator using the keyboard | I create, edit and disable a trip | I can finish every step *(admin pages checked since PR #41)* |
+| 3 | any input or button | its accessible name is read, as a screen reader would | the name says what it does, including which trip or booking it acts on *(checked programmatically; not tested with a real screen reader)* |
 
 Verified by `evidence/nfr05-nfr06/RESULTS.md` (27 of 27 steps), `evidence/admin-matrix/RESULTS.md` (28 of 28), `App.test.jsx` (skip link).
 
@@ -268,7 +285,7 @@ Verified by `evidence/nfr05-nfr06/RESULTS.md` (27 of 27 steps), `evidence/admin-
 
 | # | Given | When | Then |
 |---|---|---|---|
-| 1 | Chrome, Edge or Firefox at 375 px or 1280 px wide | I open any page | the page has no sideways scrolling and every form fits |
+| 1 | Chrome, Edge or Firefox at 375 px or 1280 px wide | I open any page | the page itself has no sideways scrolling and every form fits; wide tables scroll inside their own box |
 
 Verified by `evidence/nfr05-nfr06/RESULTS.md` (8 of 8 pages, 3 browsers × 2 widths) and the admin matrix.
 
@@ -285,6 +302,9 @@ Verified by `evidence/nfr05-nfr06/RESULTS.md` (8 of 8 pages, 3 browsers × 2 wid
 
 ## Definition of Done
 
-A story is Done when its pull request is merged into `main` after review, CI passes, its acceptance
-criteria are covered by an automated test or a recorded check, and its issue is closed. All 19 stories
-met this on 19 November 2026; see [`SPRINT_BURNDOWN.md`](SPRINT_BURNDOWN.md) for when each closed.
+A backlog item is Done when its pull request is merged into `main` after review, CI passes, its
+behaviour is covered by an automated test or a recorded check, and its issue is closed. All 19 items
+met this on 19 November 2026 against their original requirement statements; see
+[`SPRINT_BURNDOWN.md`](SPRINT_BURNDOWN.md) for when each closed. The user-story acceptance criteria
+were written on 4 December 2026 and are met by the system as of that date, including the behaviour
+added later and marked *(since PR #n)*.

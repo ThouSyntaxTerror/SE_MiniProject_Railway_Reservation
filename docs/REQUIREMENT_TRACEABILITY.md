@@ -1,6 +1,6 @@
 # Requirement traceability — Team E15
 
-Every SRS identifier → implementation → test → status. Suite (24 November 2026, after PR #44): 185 backend tests and 64 frontend tests, all passing (it was 55 backend tests when this table was first written).
+Every SRS identifier → implementation → test → status. Suite (24 November 2026, after PR #44): 185 backend tests and 65 frontend tests, all passing (it was 55 backend tests when this table was first written).
 
 ## Functional requirements
 

@@ -3,7 +3,7 @@
 All automated tests live in `backend/tests/` and run with `cd backend && npm test`
 (Jest 29 + Supertest, `--runInBand`, against a real PostgreSQL (18.6 locally for this run, 16 in CI); CI runs the same command on every
 pull request). The suite is **185 tests in 14 files, 185 passed** (24 November 2026, after PR #44).
-The frontend has its own suite of 64 tests; see [`FRONTEND_TEST_REPORT.md`](FRONTEND_TEST_REPORT.md).
+The frontend has its own suite of 65 tests; see [`FRONTEND_TEST_REPORT.md`](FRONTEND_TEST_REPORT.md).
 
 "Unit" here means one service or route exercised through its public interface with a real database
 underneath. The payment provider is the built-in deterministic simulator, and in the two

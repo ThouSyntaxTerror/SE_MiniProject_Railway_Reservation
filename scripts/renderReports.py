@@ -52,6 +52,12 @@ REPORTS = [
         'sources': ['SRS_VALIDATION_REPORT.md'],
         'images': [],
     },
+    {
+        'out': '10_User_Stories_Team_E15.pdf',
+        'title': 'User Stories and Product Backlog',
+        'sources': ['USER_STORIES.md'],
+        'images': [],
+    },
 ]
 
 CSS = """

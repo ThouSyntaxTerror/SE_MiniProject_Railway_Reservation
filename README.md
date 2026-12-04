@@ -26,6 +26,7 @@ The Test Case Update is also incorporated into §5.2 of the Test Plan, as requir
 | 7 | [System Test Report](07_System_Test_Report_Muhammad_Affan_Dumba_PES1UG24CS280.pdf) | Muhammad Affan Dumba (PES1UG24CS280) | [`docs/SYSTEM_TEST_REPORT.md`](docs/SYSTEM_TEST_REPORT.md) |
 | 8 | [Code and Branch Coverage Report](08_Code_and_Branch_Coverage_Report_Muhammad_Affan_Dumba_PES1UG24CS280.pdf) | Muhammad Affan Dumba (PES1UG24CS280) | [`docs/CODE_BRANCH_COVERAGE_REPORT.md`](docs/CODE_BRANCH_COVERAGE_REPORT.md) |
 | 9 | [SRS Validation Report](09_SRS_Validation_Report_Muhammad_Affan_Dumba_PES1UG24CS280.pdf) (supplement to deliverable 1) | Muhammad Affan Dumba (PES1UG24CS280) | [`docs/SRS_VALIDATION_REPORT.md`](docs/SRS_VALIDATION_REPORT.md) |
+| 10 | [User Stories and Product Backlog](10_User_Stories_Team_E15.pdf) | Team E15 (written up by Muhammad Affan Dumba) | [`docs/USER_STORIES.md`](docs/USER_STORIES.md) |
 
 The PDFs are rendered from the markdown with `python scripts/renderReports.py`, so the two always match.
 The Test Execution Report (5) is the 20 November snapshot; the current figures are in 6 to 8.
@@ -37,7 +38,7 @@ The Test Execution Report (5) is the 20 November snapshot; the current figures a
 | SRS | Deliverable 1; validated against the built system in Deliverable 9 / [`docs/SRS_VALIDATION_REPORT.md`](docs/SRS_VALIDATION_REPORT.md) (25 requirements checked, 8 defects fixed) |
 | Test Plan | Deliverable 2, with the Test Case Update (4) as §5.2; clause-level mapping in [`docs/AFFAN_TEST_TRACEABILITY.md`](docs/AFFAN_TEST_TRACEABILITY.md) |
 | SAD | Deliverable 3; [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (component, sequence and data-model diagrams); [`docs/CANCELLATION_AND_LOCKOUT_DESIGN.md`](docs/CANCELLATION_AND_LOCKOUT_DESIGN.md) |
-| Backlog creation | Issues #1–#19 with story-point labels and Sprint milestones; [`docs/GITHUB_PROJECT_BACKLOG.md`](docs/GITHUB_PROJECT_BACKLOG.md) |
+| Backlog creation | **19 user stories** (*As a … I want … so that …*) with Given/When/Then acceptance criteria, epics, MoSCoW priority and INVEST check in Deliverable 10 / [`docs/USER_STORIES.md`](docs/USER_STORIES.md); issues #1–#19 with story-point labels and Sprint milestones; the public project board; [`docs/GITHUB_PROJECT_BACKLOG.md`](docs/GITHUB_PROJECT_BACKLOG.md) |
 | Sprint 1 and Sprint 2 | [`docs/SPRINT_LOG.md`](docs/SPRINT_LOG.md), [`docs/SPRINT_BURNDOWN.md`](docs/SPRINT_BURNDOWN.md), the two demo videos, milestones *Sprint 1* and *Sprint 2* |
 | Unit Test Report | Deliverable 6: 185 backend + 64 frontend tests, all passing |
 | System Test Report | Deliverable 7: 20 live API checks, a UI book-and-cancel flow, keyboard and viewport checks in three browsers; Deliverable 5 for the ten formal test cases |
@@ -98,7 +99,7 @@ node scripts/systemTest.js                         # 20 live API checks
 python scripts/uiFlow.py docs/evidence/system-test # book and cancel in the real UI
 python scripts/adminMatrix.py chrome docs/evidence/admin-matrix   # also edge, firefox
 python scripts/burndown.py                         # sprint burndown from GitHub issue closures
-python scripts/renderReports.py                    # deliverables 6-9 as PDF
+python scripts/renderReports.py                    # deliverables 6-10 as PDF
 ```
 
 Recorded on 19 November 2026 (Postgres 16, Node 22):

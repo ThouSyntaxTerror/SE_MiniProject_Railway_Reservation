@@ -12,6 +12,8 @@ Suggested fields to add: `Story Points` (Number), `Sprint` (Single select), `Sta
 
 ## Backlog (19 items, 76 points, 19 points per member)
 
+Every item below is written as a user story, with acceptance criteria, in [`USER_STORIES.md`](USER_STORIES.md) (US-01 to US-19 match issues #1 to #19).
+
 | Issue | ID | Item | Points | Sprint | Assignee |
 |---|---|---|---|---|---|
 | #1 | FR-01 | Registration with name, unique email, 12+ password | 5 | Sprint 1 | Mohit |
